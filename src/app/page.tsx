@@ -1,5 +1,3 @@
-import fs from "fs";
-import path from "path";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/sections/Hero";
@@ -14,23 +12,19 @@ import Contact from "@/sections/Contact";
 import NetworkBackground from "@/components/effects/NetworkBackground";
 
 export default function Home() {
-  // Check if CV PDF file exists in public/documents folder
-  const cvPath = path.join(process.cwd(), "public", "documents", "Yosafat-Juan-Reno-CV.pdf");
-  const hasCV = fs.existsSync(cvPath);
-
   return (
     <>
       {/* Dynamic Interactive Background */}
       <NetworkBackground />
 
       {/* Main sticky navigation bar */}
-      <Navigation hasCV={hasCV} />
+      <Navigation />
 
       {/* Main content elements */}
       <main className="flex-grow flex flex-col relative z-10 w-full overflow-hidden">
         
         {/* 1. Hero Section */}
-        <Hero hasCV={hasCV} />
+        <Hero />
         
         {/* 2. Metrics Impact Counters */}
         <Impact />

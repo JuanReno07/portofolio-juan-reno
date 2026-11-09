@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, Terminal } from "lucide-react";
-import DownloadCVButton from "@/components/ui/DownloadCVButton";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -13,7 +12,7 @@ const navLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navigation({ hasCV = false }: { hasCV?: boolean }) {
+export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -127,7 +126,6 @@ export default function Navigation({ hasCV = false }: { hasCV?: boolean }) {
 
           {/* Right Action Button */}
           <div className="hidden md:flex items-center gap-3">
-            {hasCV && <DownloadCVButton variant="secondary" />}
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, "#contact")}

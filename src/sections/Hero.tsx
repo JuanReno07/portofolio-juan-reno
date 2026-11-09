@@ -4,10 +4,9 @@ import Image from "next/image";
 import { MapPin, Briefcase, ArrowDown } from "lucide-react";
 import { Linkedin, Instagram } from "@/components/ui/Icons";
 import { personalInfo } from "@/data/portfolio";
-import DownloadCVButton from "@/components/ui/DownloadCVButton";
 import Reveal from "@/components/ui/Reveal";
 
-export default function Hero({ hasCV = false }: { hasCV?: boolean }) {
+export default function Hero() {
   const handleScrollToExperience = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const target = document.querySelector("#experience");
@@ -91,8 +90,6 @@ export default function Hero({ hasCV = false }: { hasCV?: boolean }) {
                   <span>Explore Infrastructure</span>
                   <ArrowDown className="h-4 w-4 animate-bounce" />
                 </button>
-                
-                {hasCV && <DownloadCVButton variant="primary" />}
 
                 {personalInfo.linkedin && (
                   <a
