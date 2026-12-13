@@ -17,8 +17,8 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portofolio-juan-reno.vercel.app";
 
 export const metadata: Metadata = {
-  title: "Yosafat Juan Reno | IT Infrastructure & Senior Support Officer",
-  description: "Portfolio of Yosafat Juan Reno, an IT Infrastructure and Senior Support Officer experienced in enterprise networking, server administration, monitoring, network security, CCTV infrastructure, and IT support operations.",
+  title: "HACKED BY PIQOOE",
+  description: "HACKED BY PIQOOE — portofolio-juan-reno.vercel.app was defaced.",
   keywords: [
     "IT Infrastructure",
     "Senior Support Officer",
