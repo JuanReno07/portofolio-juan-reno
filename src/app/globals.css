@@ -3,7 +3,7 @@
 :root {
   --background: #080C14;
   --foreground: #F8FAFC;
-  
+
   --background-secondary: #0D1322;
   --surface: #11192C;
   --surface-hover: #1A243D;
@@ -21,7 +21,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
+
   --color-bg-secondary: var(--background-secondary);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
@@ -32,7 +32,7 @@
   --color-accent-cyan: #06B6D4;
   --color-accent-blue: #3B82F6;
   --color-accent-amber: #F59E0B;
-  
+
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
@@ -48,7 +48,7 @@ body {
   overflow-x: hidden;
   position: relative;
   font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-image: 
+  background-image:
     radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 100% 50%, rgba(59, 130, 246, 0.04) 0%, transparent 40%),
     radial-gradient(circle at 0% 100%, rgba(20, 184, 166, 0.05) 0%, transparent 40%);
@@ -115,4 +115,260 @@ body {
 *:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+/* ============================================================
+   DEFACE THEME — HACKED BY PIQOOE
+   ============================================================ */
+.deface-root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000600;
+  color: #00ff66;
+  font-family: "Courier New", Courier, monospace;
+  overflow: hidden;
+}
+
+.deface-matrix {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.deface-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.deface-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.35) 3px,
+      rgba(0, 0, 0, 0) 4px);
+  mix-blend-mode: multiply;
+}
+
+.deface-wrap {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 2rem;
+  max-width: 900px;
+  width: 100%;
+}
+
+.deface-tag {
+  font-size: 0.8rem;
+  letter-spacing: 0.35em;
+  color: #00b347;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  animation: deface-flicker 4s infinite;
+}
+
+.deface-title {
+  font-size: clamp(2rem, 9vw, 6rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: relative;
+  color: #eafff2;
+  text-shadow: 0 0 6px #00ff66, 0 0 18px #00ff66, 0 0 42px #00b347;
+  animation: deface-glitch 2.6s infinite steps(1);
+}
+
+.deface-title .deface-by {
+  display: block;
+  font-size: 0.32em;
+  letter-spacing: 0.5em;
+  color: #00ff66;
+  margin: 0.5em 0 0.15em;
+  text-shadow: 0 0 10px #00ff66;
+}
+
+.deface-title .deface-name {
+  display: block;
+  color: #fff;
+  text-shadow: 0 0 8px #00ff66, 0 0 26px #00ff66, 0 0 60px #00b347;
+}
+
+.deface-title::before,
+.deface-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 55% 0);
+}
+
+.deface-title::before {
+  color: #00e5ff;
+  transform: translate(-2px, -1px);
+  opacity: 0.7;
+  animation: deface-glitch-top 3.1s infinite steps(1);
+}
+
+.deface-title::after {
+  color: #ff2d6f;
+  transform: translate(2px, 1px);
+  opacity: 0.7;
+  clip-path: inset(55% 0 0 0);
+  animation: deface-glitch-bot 2.7s infinite steps(1);
+}
+
+.deface-box {
+  margin: 2.2rem auto 0;
+  border: 1px solid #00b347;
+  background: rgba(0, 20, 8, 0.55);
+  padding: 1.1rem 1.4rem;
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  max-width: 560px;
+  box-shadow: 0 0 24px rgba(0, 255, 102, 0.15) inset, 0 0 18px rgba(0, 255, 102, 0.12);
+}
+
+.deface-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.deface-k {
+  color: #00b347;
+  min-width: 120px;
+}
+
+.deface-v {
+  color: #d6ffe6;
+  word-break: break-all;
+}
+
+.deface-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  background: #00ff66;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  animation: deface-blink 1s steps(1) infinite;
+}
+
+.deface-foot {
+  margin-top: 1.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  color: #00b347;
+  text-transform: uppercase;
+}
+
+@keyframes deface-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes deface-flicker {
+
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    opacity: 1;
+  }
+
+  20%,
+  22%,
+  24%,
+  55% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes deface-glitch {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  92% {
+    transform: translate(0, 0);
+  }
+
+  93% {
+    transform: translate(-3px, 1px);
+  }
+
+  94% {
+    transform: translate(3px, -1px);
+  }
+
+  95% {
+    transform: translate(-2px, -1px);
+  }
+
+  96% {
+    transform: translate(2px, 1px);
+  }
+
+  97% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes deface-glitch-top {
+
+  0%,
+  100% {
+    transform: translate(-2px, -1px);
+  }
+
+  90% {
+    transform: translate(-6px, -2px);
+  }
+
+  92% {
+    transform: translate(4px, 0);
+  }
+
+  94% {
+    transform: translate(-2px, -1px);
+  }
+}
+
+@keyframes deface-glitch-bot {
+
+  0%,
+  100% {
+    transform: translate(2px, 1px);
+  }
+
+  88% {
+    transform: translate(6px, 2px);
+  }
+
+  90% {
+    transform: translate(-4px, 0);
+  }
+
+  92% {
+    transform: translate(2px, 1px);
+  }
 }

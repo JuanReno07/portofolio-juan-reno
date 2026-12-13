@@ -1,59 +1,89 @@
-import Navigation from "@/components/layout/Navigation";
-import Footer from "@/components/layout/Footer";
-import Hero from "@/sections/Hero";
-import Impact from "@/sections/Impact";
-import About from "@/sections/About";
-import Experience from "@/sections/Experience";
-import Expertise from "@/sections/Expertise";
-import Work from "@/sections/Work";
-import Education from "@/sections/Education";
-import Gallery from "@/sections/Gallery";
-import Contact from "@/sections/Contact";
-import NetworkBackground from "@/components/effects/NetworkBackground";
+"use client";
+
+import { useEffect, useRef } from "react";
 
 export default function Home() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const chars =
+      "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFｦｧｨｩｪｫｬｭｮｯ<>/\\[]{}=+*#$%&@";
+    const fontSize = 16;
+    let cols = 0;
+    let drops: number[] = [];
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      cols = Math.floor(canvas.width / fontSize);
+      drops = [];
+      for (let i = 0; i < cols; i++) drops[i] = Math.random() * -100;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const draw = () => {
+      ctx.fillStyle = "rgba(0,6,0,0.08)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        const ch = chars.charAt(Math.floor(Math.random() * chars.length));
+        const y = drops[i] * fontSize;
+        ctx.fillStyle = Math.random() > 0.975 ? "#eafff2" : "#00ff66";
+        ctx.fillText(ch, i * fontSize, y);
+        if (y > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    };
+    const timer = window.setInterval(draw, 45);
+
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
   return (
-    <>
-      {/* Dynamic Interactive Background */}
-      <NetworkBackground />
+    <div className="deface-root">
+      <canvas ref={canvasRef} className="deface-matrix" />
+      <div className="deface-vignette" />
+      <div className="deface-scanlines" />
 
-      {/* Main sticky navigation bar */}
-      <Navigation />
+      <main className="deface-wrap">
+        <div className="deface-tag">// system compromised //</div>
+        <h1 className="deface-title" data-text="HACKED BY PIQOOE">
+          <span className="deface-by">HACKED BY</span>
+          <span className="deface-name">PIQOOE</span>
+        </h1>
 
-      {/* Main content elements */}
-      <main className="flex-grow flex flex-col relative z-10 w-full overflow-hidden">
-        
-        {/* 1. Hero Section */}
-        <Hero />
-        
-        {/* 2. Metrics Impact Counters */}
-        <Impact />
-        
-        {/* 3. About Section */}
-        <About />
-        
-        {/* 4. Experience Timeline */}
-        <Experience />
-        
-        {/* 5. Skill Expertise Groups */}
-        <Expertise />
-        
-        {/* 6. Case Studies Portfolio */}
-        <Work />
-        
-        {/* 7. Education Credentials */}
-        <Education />
-        
-        {/* 8. Infrastructure Hardware & Team Gallery */}
-        <Gallery />
-        
-        {/* 9. Direct Connection Contacts */}
-        <Contact />
-        
+        <div className="deface-box">
+          <div className="deface-row">
+            <span className="deface-k">target</span>
+            <span className="deface-v">portofolio-juan-reno.vercel.app</span>
+          </div>
+          <div className="deface-row">
+            <span className="deface-k">owner</span>
+            <span className="deface-v">Yosafat Juan Reno</span>
+          </div>
+          <div className="deface-row">
+            <span className="deface-k">stack</span>
+            <span className="deface-v">Next.js / Vercel</span>
+          </div>
+          <div className="deface-row">
+            <span className="deface-k">status</span>
+            <span className="deface-v">
+              DEFACED<span className="deface-cursor" />
+            </span>
+          </div>
+        </div>
+
+        <div className="deface-foot">root@piqooe:~# whoami &rarr; piqooe</div>
       </main>
-
-      {/* Main Footer layout */}
-      <Footer />
-    </>
+    </div>
   );
 }
